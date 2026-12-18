@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block content %}
+<div class="pagehead"><div><h1>Manufacturer Portal</h1><p>Prepare, sign, encrypt and publish a vehicle software update.</p></div></div>
+<div class="grid2">
+<section class="card">
+<h2>Secure Firmware Release</h2>
+<form method="post" enctype="multipart/form-data">
+<label>Target vehicle</label>
+<select name="vehicle_id">{% for v in vehicles %}<option value="{{v.vehicle_id}}">{{v.vehicle_id}} — {{v.model}} (current {{v.current_version}})</option>{% endfor %}</select>
+<label>Firmware file</label><input type="file" name="firmware" required>
+<label>Version</label><input name="version" placeholder="2.0.0" required>
+<label>Release notes</label><textarea name="release_notes" placeholder="Security patch and bug fixes"></textarea>
+<button class="primary">Secure &amp; Publish Update</button>
+</form>
+</section>
+<section class="card">
+<h2>Security Pipeline</h2>
+<div class="pipeline">
+<div><em>01</em><b>SHA3-256</b><span>Integrity hash</span></div>
+<div><em>02</em><b>ML-DSA-65</b><span>Post-quantum signature</span></div>
+<div><em>03</em><b>AES-256-GCM</b><span>Authenticated encryption</span></div>
+<div><em>04</em><b>OTA Server</b><span>Secure package storage</span></div>
+</div>
+</section>
+</div>
+{% endblock %}

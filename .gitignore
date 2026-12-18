@@ -1,0 +1,38 @@
+# Secret keys and certificates
+keys/
+
+# Environment variables and credentials
+.env
+.env.*
+
+# Local database
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded files
+storage/uploads/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# macOS files
+.DS_Store
+
+# Logs
+*.log
+
+# Generated firmware uploads and update packages
+storage/uploads/
+storage/packages/
+
+# macOS
+.DS_Store
+
+# Backup files
+*.backup
+*.before-admin-filter

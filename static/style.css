@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+:root{
+ --bg:#eef7ff;--bg2:#fffdf2;--card:#f8fcff;--line:#c9e0f2;--text:#193754;--muted:#66809d;
+ --accent:#3fa9dc;--accent-dark:#267fae;--good:#2b9b78;--warn:#d9a62b;--bad:#d45b6b;
+ --yellow:#fff6cf;--yellow-line:#e5c96a;--shadow:0 12px 30px rgba(64,112,148,.10)
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font-family:'Poppins',Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(120deg,#eaf6ff 0%,#f7fbff 52%,#fffbea 100%)}
+nav{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(249,253,255,.92);backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
+.brand{font-weight:800;font-size:21px;letter-spacing:-.5px;color:#1b3854}.brand span{color:#359bd0}
+.navlinks{display:flex;gap:20px}.navlinks a{color:#5b7693;text-decoration:none;font-size:14px;font-weight:500}.navlinks a:hover{color:#247eac}
+main{width:min(1200px,90%);margin:36px auto 60px}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}.pagehead h1{margin:0 0 7px;font-size:32px;letter-spacing:-.8px}.pagehead p{margin:0;color:var(--muted)}
+.pill{border:1px solid var(--yellow-line);padding:7px 12px;border-radius:999px;font-size:11px;color:#866715;background:var(--yellow);white-space:nowrap}
+.card{background:rgba(250,253,255,.88);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:22px}
+.stats{display:grid;gap:16px;margin-bottom:22px}.stats-4{grid-template-columns:repeat(4,1fr)}.stats-3{grid-template-columns:repeat(3,1fr)}
+.stat{background:rgba(248,252,255,.9);border:1px solid var(--line);border-radius:14px;padding:18px}.stat b{display:block;font-size:28px}.stat span{color:var(--muted);font-size:13px}.danger-stat b{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}.grid2 .card{margin-bottom:0}
+h2{font-size:17px;margin:0 0 17px;color:#203d5a}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 7px}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:9px;border:1px solid #bfd9ec;background:#fff;color:var(--text);outline:none;font-family:inherit}input:focus,select:focus,textarea:focus{border-color:#70b9df;box-shadow:0 0 0 3px rgba(63,169,220,.10)}
+textarea{min-height:100px;resize:vertical}
+button{border:0;border-radius:9px;padding:10px 14px;font-family:inherit;font-weight:700;cursor:pointer;margin-top:15px}
+.primary{background:#4aaedf;color:#fff;box-shadow:0 5px 12px rgba(74,174,223,.18)}.primary:hover{background:#3198ce}
+.warning{background:#fff4c9;color:#8c6b13;border:1px solid #e6ca6a}.warning:hover{background:#ffefb0}
+.alert{padding:13px 16px;border-radius:10px;margin-bottom:18px;border:1px solid var(--line)}.alert.success{background:#e8f8f2;color:#287f64}.alert.danger{background:#fff0f2;color:#b44759}.alert.warning{background:#fff7dc;color:#876614}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:#7089a3;font-weight:600}td,th{padding:11px 8px;border-bottom:1px solid #d8e8f3}td{color:#294663}
+.status,.badge{font-size:10px;padding:4px 7px;border-radius:999px;background:#e3f5ef;color:var(--good)}.badge.rejected{background:#fff0f2;color:#c24d60}.badge.attack{background:#fff3c9;color:#9a7518}
+.section-head{display:flex;justify-content:space-between;align-items:center}.muted{color:var(--muted)}
+.attack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.attack-card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fbfdff}.attack-card b,.attack-card small{display:block}.attack-card small{color:var(--muted);margin-top:5px}.attack-actions{display:flex;gap:7px;flex-wrap:wrap}.attack-actions form{margin:0}.attack-actions button{margin-top:12px}
+.attack-info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.attack-info div{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fbfdff}.attack-info b{display:block}.attack-info span{display:block;color:var(--muted);font-size:12px;margin-top:5px}.empty-state{padding:22px;border:1px dashed #b9d4e8;border-radius:12px;background:#f5fbff}.empty-state b,.empty-state span{display:block}.empty-state span{color:var(--muted);font-size:13px;margin-top:5px}
+.pipeline{display:grid;gap:12px}.pipeline div{border:1px solid #c9e0f2;border-radius:10px;padding:13px;background:#f9fcff}.pipeline em{display:block;font-style:normal;color:#399ed3;font-size:12px}.pipeline b{display:block;color:#24435f;margin-top:2px}.pipeline span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.vehicle-box{border:1px solid var(--line);border-radius:13px;padding:16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;background:#fbfdff}.vehicle-box div:first-child span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.big-version{font-size:22px;font-weight:800}.update-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:13px 0}.update-row:last-child{border-bottom:0}.update-row span,.update-row small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.checks span{padding:12px;border:1px solid #bfe2d5;border-radius:9px;color:#2c9877;background:#effaf6;font-size:13px}
+.login-wrap{min-height:75vh;display:grid;place-items:center}.login-card{width:min(420px,100%);text-align:center}.logo{margin:auto;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:#e6f5ff;color:#359bd0;font-weight:900;font-size:20px}.login-card form{text-align:left}.login-card button{width:100%}.demo{margin-top:20px;padding:12px;border-radius:9px;background:#fff8dc;color:#7e6a25;font-size:12px;line-height:1.7}
+footer{text-align:center;color:#6f879e;font-size:11px;padding:25px;border-top:1px solid var(--line);background:rgba(255,255,255,.4)}
+@media(max-width:850px){.grid2,.stats-4,.stats-3{grid-template-columns:1fr 1fr}.attack-grid,.attack-info{grid-template-columns:1fr}.navlinks{gap:9px}.navlinks a{font-size:11px}}
+@media(max-width:600px){.grid2,.stats-4,.stats-3,.checks{grid-template-columns:1fr}.pagehead{gap:15px;flex-direction:column}.navlinks{flex-wrap:wrap}}

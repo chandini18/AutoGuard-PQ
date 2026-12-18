@@ -1,0 +1,78 @@
+{% extends 'base.html' %}{% block content %}
+{% if session.role == 'manufacturer' %}
+<div class="pagehead">
+  <div><h1>Manufacturer Dashboard</h1><p>Vehicle update deployment and firmware status overview</p></div>
+  <span class="pill">MANUFACTURER</span>
+</div>
+
+<div class="stats stats-4">
+  <div class="stat"><b>{{stats.vehicles}}</b><span>Vehicles</span></div>
+  <div class="stat"><b>{{stats.updates}}</b><span>Updates</span></div>
+  <div class="stat"><b>{{stats.successful}}</b><span>Successful installs</span></div>
+  <div class="stat danger-stat"><b>{{stats.security}}</b><span>Rejected/security events</span></div>
+</div>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Vehicles</h2>
+    <table>
+      <tr><th>ID</th><th>Model</th><th>Firmware</th><th>Status</th></tr>
+      {% for v in vehicles %}
+      <tr><td>{{v.vehicle_id}}</td><td>{{v.model}}</td><td>{{v.current_version}}</td><td><span class="status">{{v.status}}</span></td></tr>
+      {% endfor %}
+    </table>
+  </section>
+  <section class="card">
+    <h2>Recent Updates</h2>
+    <table>
+      <tr><th>Update</th><th>Vehicle</th><th>Version</th><th>Status</th></tr>
+      {% for u in updates %}
+      <tr><td>{{u.update_id}}</td><td>{{u.vehicle_id}}</td><td>{{u.version}}</td><td>{{u.status}}</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+</div>
+
+<section class="card">
+  <div class="section-head"><h2>Security / Audit Events</h2><span class="muted">Firmware deployment activity</span></div>
+  <table>
+    <tr><th>Time</th><th>Event</th><th>Vehicle</th><th>Status</th><th>Message</th></tr>
+    {% for l in logs %}
+    <tr><td>{{l.timestamp[:19]}}</td><td>{{l.event_type}}</td><td>{{l.vehicle_id or '-'}}</td><td><span class="badge {{l.status|lower}}">{{l.status}}</span></td><td>{{l.message}}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+
+{% else %}
+<div class="pagehead">
+  <div><h1>Security Dashboard</h1><p>Connected-vehicle OTA deployment and security monitoring</p></div>
+  <span class="pill">ADMIN</span>
+</div>
+
+<div class="stats stats-3">
+  <div class="stat"><b>{{stats.updates}}</b><span>Updates</span></div>
+  <div class="stat"><b>{{stats.successful}}</b><span>Successful installs</span></div>
+  <div class="stat danger-stat"><b>{{stats.security}}</b><span>Rejected/security events</span></div>
+</div>
+
+<section class="card compact-card">
+  <h2>Recent Updates</h2>
+  <table>
+    <tr><th>Update</th><th>Version</th><th>Status</th></tr>
+    {% for u in updates %}
+    <tr><td>{{u.update_id}}</td><td>{{u.version}}</td><td>{{u.status}}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+
+<section class="card">
+  <h2>Security / Audit Events</h2>
+  <table>
+    <tr><th>Time</th><th>Event</th><th>Status</th><th>Message</th></tr>
+    {% for l in logs %}
+    <tr><td>{{l.timestamp[:19]}}</td><td>{{l.event_type}}</td><td><span class="badge {{l.status|lower}}">{{l.status}}</span></td><td>{{l.message}}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endif %}
+{% endblock %}

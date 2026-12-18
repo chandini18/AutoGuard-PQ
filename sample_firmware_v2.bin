@@ -1,0 +1,5 @@
+AUTOGUARD-PQ DEMO FIRMWARE
+VERSION=2.0.0
+FEATURE=SECURITY_PATCH
+BUILD=2026-09-18
+This is simulated firmware content for the academic OTA prototype.

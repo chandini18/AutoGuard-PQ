@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="pagehead">
+  <div>
+    <h1>Attacker Demonstration</h1>
+    <p>Simulate an attacker intercepting and modifying a firmware package before vehicle verification.</p>
+  </div>
+  <span class="pill">ADMIN · ATTACK LAB</span>
+</div>
+
+<section class="card">
+
+  <h2>Attack Simulation</h2>
+
+  <p class="muted">
+    Select the target vehicle, upload the intercepted firmware package,
+    choose an attack type, and send the modified package toward the vehicle.
+  </p>
+
+  <form method="post"
+        action="{{ url_for('attacker_upload') }}"
+        enctype="multipart/form-data"
+        class="attack-upload">
+
+    <label>Target Vehicle</label>
+
+    <select name="vehicle_id" required>
+      <option value="" disabled selected>Select vehicle</option>
+
+      {% for v in vehicles %}
+      <option value="{{ v.vehicle_id }}">
+        {{ v.vehicle_id }} — {{ v.model }} (current {{ v.current_version }})
+      </option>
+      {% endfor %}
+
+    </select>
+
+
+    <label>Firmware File</label>
+
+    <input type="file"
+           name="firmware"
+           accept=".bin"
+           required>
+
+
+    <label>Firmware Version</label>
+
+    <input type="text"
+           name="version"
+           value="3.0.0"
+           placeholder="3.0.0"
+           required>
+
+
+    <label>Attack Type</label>
+
+    <select name="attack_type" required>
+
+      <option value="" disabled selected>
+        Select attack to simulate
+      </option>
+
+      <option value="tamper">
+        Firmware Tampering
+      </option>
+
+      <option value="signature">
+        Signature Modification
+      </option>
+
+      <option value="replay">
+        Replay / Rollback
+      </option>
+
+    </select>
+
+
+    <button type="submit" class="warning">
+      Send &amp; Simulate Attack
+    </button>
+
+  </form>
+
+</section>
+
+
+<section class="card">
+
+  <h2>Attack Scenario</h2>
+
+  <div class="attack-info">
+
+    <div>
+      <b>Firmware Tampering</b>
+      <span>
+        The attacker modifies the encrypted firmware package.
+        AES-256-GCM and SHA3-256 verification should detect the modification.
+      </span>
+    </div>
+
+    <div>
+      <b>Signature Modification</b>
+      <span>
+        The attacker modifies the firmware signature.
+        ML-DSA-65 signature verification should reject the package.
+      </span>
+    </div>
+
+    <div>
+      <b>Replay / Rollback</b>
+      <span>
+        The attacker sends an older firmware version.
+        Version and replay protection should reject the package.
+      </span>
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock %}
